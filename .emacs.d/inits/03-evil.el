@@ -239,6 +239,7 @@
 
   (let ((m my-normal-leader-map))
     (keymap-set m "f" #'counsel-find-file)     ; ファイル検索
+    (keymap-set m "b" #'counsel-switch-buffer) ; バッファー切替
     (keymap-set m "/" #'kill-current-buffer)   ; バッファを閉じる
     (keymap-set m ";" #'comment-line)          ; コメントトグル
     (keymap-set m "o" #'my-newline-above)      ; カーソル行の上に空行挿入
