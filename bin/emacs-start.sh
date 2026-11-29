@@ -12,6 +12,8 @@
 # 詳細は bin/README.md を参照
 
 pkill -x emacs
+# pkill は終了を待たないので、止めた側の終了を待ってから起動する。
+# TTY 版は終了が瞬時なので、GUI 版側のこの待ちは実質ゼロ。GUI 版を止める側の待ちは emacs-nw-start.sh の zsh 内にある
 while pgrep -x emacs > /dev/null; do sleep 0.1; done
 
 if xrandr --listmonitors | grep -q '^ 1:'; then
