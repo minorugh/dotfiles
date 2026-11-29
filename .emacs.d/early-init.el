@@ -39,7 +39,7 @@
 (prefer-coding-system 'utf-8)
 
 ;; "P1" is the hostname of the main machine.
-(let ((font-size (if my-main-machine-p 18 15)))
+(let ((font-size (if my-main-machine-p 20 15)))
   (push `(font . ,(format "Cica-%d" font-size)) default-frame-alist))
 
 (setq inhibit-compacting-font-caches t)
