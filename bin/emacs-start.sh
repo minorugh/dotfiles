@@ -1,6 +1,6 @@
 #!/bin/bash
 # /usr/local/bin/emacs-start.sh
-# Updated : 2026-11-28
+# Updated : 2026-11-29
 # 外部モニターがあれば x=1920 に最大化して起動する。なければ内蔵画面で起動する。
 # 使われている場所:
 # - .autostart.sh: ログイン時に Emacs を起動する
@@ -12,6 +12,7 @@
 # 詳細は bin/README.md を参照
 
 pkill -x emacs
+while pgrep -x emacs > /dev/null; do sleep 0.1; done
 
 if xrandr --listmonitors | grep -q '^ 1:'; then
   exec zsh -ic "/usr/local/bin/emacs --maximized --geometry=+1920+0"

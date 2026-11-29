@@ -61,6 +61,12 @@ HELP
   exit ;;
 esac
 
+# TTY 版の Emacs は前面に出せないので、端末を最小化して下の Emacs を見せる。
+# GUI 版は Emacs 側で前面に出るので、何もしない
+if [ "$(emacsclient -e '(display-graphic-p)')" = nil ]; then
+  xdotool windowminimize "$win"
+fi
+
 # *commit-msg* が閉じるまで待つ（C-c C-c の確定も C-c C-k のキャンセルも同じ）。
 # 変更がなくて開かなかったときは、すぐ抜ける
 while emacsclient -e '(get-buffer "*commit-msg*")' | grep -q buffer; do sleep 0.25; done

@@ -76,11 +76,19 @@
 ;; On Keychron, tapping Right Ctrl sends F14
 (keymap-global-set "<f14>" #'my-git-status)
 
+(defun my-git--geometry ()
+  "Return the gnome-terminal geometry for tig."
+  (if (display-graphic-p)
+      (let ((wa (frame-monitor-workarea)))
+        (format "80x24+%d+%d" (nth 0 wa) (nth 1 wa)))
+    (if (string-match-p "^ 1:" (shell-command-to-string "xrandr --listmonitors"))
+        "80x24+1920+0"
+      "80x24+0+0")))
+
 (defun my-git--terminal (dir command)
   "Run shell COMMAND in gnome-terminal at DIR and close terminal on exit."
   (start-process "tig" nil "gnome-terminal" "--wait"
-                 "--geometry" (let ((wa (frame-monitor-workarea)))
-                                (format "80x24+%d+%d" (nth 0 wa) (nth 1 wa)))
+                 "--geometry" (my-git--geometry)
                  "--maximize"
                  "--title" (format "tig: %s"
                                    (file-name-nondirectory
