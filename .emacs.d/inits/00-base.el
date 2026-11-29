@@ -88,6 +88,7 @@
 (setq history-delete-duplicates t)
 (setq savehist-additional-variables
       '(extended-command-history my-describe-history))
+(setq savehist-ignored-variables '(evil-jumps-history))
 (add-hook 'after-init-hook #'savehist-mode) ; 初期化後に有効化
 
 

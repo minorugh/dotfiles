@@ -23,9 +23,8 @@
 ;;
 ;; gcal.org は洗い替え方式の自動生成ファイルなので手編集不可。
 ;; 自動実行(after-save-hook等)は事故のもとになるためあえて行わず、
-;; kill-emacs-hook での終了時同期か手動の M-x gcal-sync を使う。
+;; 起動後のアイドル同期か手動の M-x gcal-sync を使う。
 ;;
-;;; Code:
 ;;; Code:
 (require 'calendar)
 
@@ -92,7 +91,7 @@ Return nil if FILE is missing."
         (string-trim (buffer-string))))))
 
 ;; icalendar-import-file等がvisitしたまま残すバッファをkillする。
-;; 未保存扱いのままだと確認プロンプトでkill-emacs-hookが止まりうる。
+;; 未保存扱いのままだと確認プロンプトで同期が止まりうる。
 (defun gcal-sync--kill-file-buffer (file)
   "Kill any buffer visiting FILE, without a save prompt."
   (let ((buf (find-buffer-visiting file)))
@@ -289,15 +288,19 @@ org file in a half-written state."
              count (format-time-string "%Y-%m-%d %H:%M"))))
 
 ;; ------------------------------------------------------------
-;; 終了時同期
+;; 起動後同期
 ;; ------------------------------------------------------------
 ;; 無名関数ではなく名前付きにして remove-hook で無効化できるようにする。
-(defun gcal-sync--sync-on-exit ()
-  "Sync Google Calendar on exit, ignoring errors and timeouts."
+(defun gcal-sync--sync-on-startup ()
+  "Sync Google Calendar once after startup, ignoring errors and timeouts."
   (with-timeout (10 (message "gcal-sync: タイムアウトのためスキップ"))
     (ignore-errors (gcal-sync))))
 
-(add-hook 'kill-emacs-hook #'gcal-sync--sync-on-exit)
+(defun gcal-sync--schedule-startup-sync ()
+  "Schedule one Google Calendar sync after startup, when Emacs is idle."
+  (run-with-idle-timer 10 nil #'gcal-sync--sync-on-startup))
+
+(add-hook 'emacs-startup-hook #'gcal-sync--schedule-startup-sync)
 
 (provide 'gcal-sync)
 ;;; gcal-sync.el ends here

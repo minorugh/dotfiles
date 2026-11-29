@@ -71,7 +71,8 @@
                              "~/.env_source/"
                              "~/src/github.com/minorugh/GH/"
                              "~/src/github.com/minorugh/minorugh.com/"
-                             "~/src/github.com/minorugh/dotfiles/")))
+                             "~/src/github.com/minorugh/dotfiles/"
+			     "~/src/github.com/minorugh/emacs-nw/")))
            -1
          1))))
 

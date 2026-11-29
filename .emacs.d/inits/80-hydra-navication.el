@@ -121,6 +121,8 @@
     (server-mode -1)
     (call-process "bash" nil nil nil "-c"
                   "nohup bash -c 'emacs-start.sh' &>/dev/null &")
+    (dolist (f (frame-list))
+      (make-frame-invisible f t))
     (kill-emacs))
 
   (defun my-make-launch-cron ()
