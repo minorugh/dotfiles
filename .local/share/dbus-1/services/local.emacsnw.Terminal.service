@@ -1,3 +1,0 @@
-[D-BUS Service]
-Name=local.emacsnw.Terminal
-Exec=/usr/bin/env GTK_IM_MODULE=gtk-im-context-simple /usr/libexec/gnome-terminal-server --app-id local.emacsnw.Terminal
