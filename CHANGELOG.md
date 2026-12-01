@@ -4,6 +4,7 @@ README.md の更新履歴から移した過去の履歴です（新しい順）�
 
 | 日付 | 内容 |
 |---|---|
+| 2026.12.01 | term 版 Emacs（emacs-nw）の配線（emacs-term.desktop と、gnome-terminal の専用 app-id の .service）を emacs-nw リポジトリへ移し、emacs-start から外した。「term 版 Emacs の F13 と fcitx について」の節は、emacs-nw の README へ移した。dotfiles は term 版を持たない |
 | 2026.11.03 | KeePassXC の master.kdbx を Google ドライブへバックアップする処理を cron 直書き（毎日 21:00）から autobackup.sh のターゲット（kdbx-gdrive-backup）に移した。夜の本実行が飛んでも翌朝の --check で補われ、上書きされる旧版は KeePass_Backup_old に日付付きで退避する。rclone ターゲットは P1 のみ有効にして baseinstall の最後に追加 |
 | 2026.11.03 | kdb-pass.sh を廃止し、マスターパスワードの更新判定を keepassxc.sh に統合。起動時に keepassxc-cli で確認し、P1 は更新ダイアログ、サブ機は make keyring の案内を出す。kdb-pass のリンク作成ターゲットと baseinstall の参照を削除 |
 | 2026.10.17 | etc/ の棚卸し。旧 tlp 設定（etc/default/tlp）と未使用の NetworkManager.conf を削除、/etc/default/tlp のリンクも削除、etc/README.md を新設 |
