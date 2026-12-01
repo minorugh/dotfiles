@@ -290,38 +290,11 @@ Emacs 側の `*compilation-log*` バッファに自動で流し込まれます�
 
 ---
 
-## term 版 Emacs の F13 と fcitx について
-
-### 背景
-- term 版 Emacs（emacs-nw）は gnome-terminal で動かす
-- mozc 本体の設定に F13 があり、普通の gnome-terminal では F13 が端末に届く前に fcitx が取って、端末側の mozc が起動してしまう
-- Emacs の設定では直せない
-
-### 対応
-- emacs-nw 専用の gnome-terminal サーバー（app-id: `local.emacsnw.Terminal`）を、fcitx を通さない設定（`GTK_IM_MODULE=gtk-im-context-simple`）で起動する
-- 起動方法は D-Bus のサービス定義に登録し、`emacs-nw-start.sh` が `--app-id` で指定する
-- 普段の gnome-terminal と GUI の Emacs には影響しない
-
-### 構成
-| 場所 | 役割 |
-|---|---|
-| `.local/share/dbus-1/services/local.emacsnw.Terminal.service` | 専用サーバーの起動定義（`make emacs-start` で symlink） |
-| emacs-nw リポジトリの `bin/emacs-nw-start.sh` | `--app-id local.emacsnw.Terminal` で端末を開く |
-
-### 確認方法
-- `gnome-terminal --app-id local.emacsnw.Terminal` で専用の端末を開き、`cat -v` で F13 を押すと `^[[25~` が出る
-- 普通の gnome-terminal では、F13 で mozc が起動して何も出ない
-
-### 注意
-- `.service` がないと、`--app-id` は「not provided by any .service files」で失敗する
-- サーバーのパス `/usr/libexec/gnome-terminal-server` は Debian 13 のもの
-
----
-
 ## 更新履歴
 
 | 日付 | 内容 |
 |---|---|
+| 2026.12.01 | term 版 Emacs（emacs-nw）の配線（emacs-term.desktop と、gnome-terminal の専用 app-id の .service）を emacs-nw リポジトリへ移し、emacs-start から外した。「term 版 Emacs の F13 と fcitx について」の節は、emacs-nw の README へ移した。dotfiles は term 版を持たない |
 | 2026.11.03 | kdb-pass.sh を廃止し、マスターパスワードの更新判定を keepassxc.sh に統合。起動時に keepassxc-cli で確認し、P1 は更新ダイアログ、サブ機は make keyring の案内を出す。kdb-pass のリンク作成ターゲットと baseinstall の参照を削除 |
 | 2026.10.17 | etc/ の棚卸し。旧 tlp 設定（etc/default/tlp）と未使用の NetworkManager.conf を削除、/etc/default/tlp のリンクも削除、etc/README.md を新設 |
 | 2026.10.14 | README の整合性チェック。bin/README.md: dropbox-watch.pl を両機稼働の記述に修正、keepass.sh を keepassxc.sh に統一（/usr/local/bin の壊れたリンクも削除）、emacs-start.sh の節を追加、power-menu のキー番号を実物に合わせて訂正（5=XSRV BACKUP、6=NIGHT SUSPEND）。本README・cron/README.md: xsrv-backup の時刻を実際の crontab（07:00〜22:00 毎時 + 23:35）に、anacron 補完の記述を --check フォールバックに、cron-stop/cron-start を power-menu の 5 キーに、crontab の管理を crontab.p1/crontab.sub に合わせて修正。.gitignore にセッション用コピー（README_*.md・Makefile_*・*.bak）を追加 |
