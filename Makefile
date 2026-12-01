@@ -137,10 +137,6 @@ emacs-start: ## emacs-start.sh と emacsclient.desktop のリンク作成（起�
 	ln -vsfn {${PWD},${HOME}}/.local/share/applications/emacsclient.desktop
 	ln -vsfn {${PWD},${HOME}}/.local/share/applications/emacs.desktop
 
-switch-emacs: ## switch-emacs.sh のリンク作成 + Alt+E ショートカット登録（GUI版と TTY版の Emacs を切り替える）
-	$(call BIN_LINK,switch-emacs.sh,switch-emacs.sh)
-	xfconf-query -c xfce4-keyboard-shortcuts -p "/commands/custom/<Alt>e" -n -t string -s "switch-emacs.sh"
-
 dropbox-restart: ## dropbox-restart.sh のリンク作成（autostart.sh から呼ばれる、トレイアイコン対策の再起動）
 	$(call BIN_LINK,dropbox-restart.sh,dropbox-restart.sh)
 
