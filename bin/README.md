@@ -40,11 +40,31 @@ Emacs を最大化状態で起動するラッパー。起動方法を1か所に�
 | `.autostart.sh` | ログイン時に Emacs を起動する（直後に xdotool で最小化） |
 | `.local/share/applications/emacsclient.desktop` | ファイルマネージャなどから開くときの代替エディタ |
 | `bin/emacs-toggle` | Emacs のウィンドウがなければ起動する |
+| `bin/switch-emacs.sh` | TTY 版が動いているとき、または Emacs がないときに GUI 版を起動する |
 | `.emacs.d/inits/80-hydra-navication.el` の `my-restart-emacs` | 終了後に起動し直す |
 | `bin/power-menu.sh` | 実行中の Emacs プロセスの検出条件に使う |
 | Makefile の `autostart` | `make emacs-start` で `/usr/local/bin` へのリンクを張る |
 
 `emacsclient.desktop` は、`emacs-common` が配る標準版の `--alternate-editor=` を `emacs-start.sh` に変えたコピーで、`make emacs-start` でリンクする。
+
+### switch-emacs.sh
+GUI 版と TTY 版の Emacs を切り替えるスクリプト。Xfce4 のキーボードショートカット（Alt+E）に登録して使う。
+
+動いている側と反対側の起動スクリプトを呼ぶ。止める処理は持たない。`emacs-start.sh` と `emacs-nw-start.sh` が、どちらも先頭で `pkill -x emacs` して終了を待ってから自分の側を起動する。
+
+| 状態 | 動作 |
+|---|---|
+| TTY 版が動いている | `emacs-start.sh`（GUI 版へ） |
+| GUI 版が動いている | `emacs-nw-start.sh`（TTY 版へ） |
+| どちらも動いていない | `emacs-start.sh` |
+
+TTY 版の判定は `ps -C emacs -o args=` の出力に `-nw` があるかで行う。プロセス名が emacs のものだけを見るので、`emacs-nw-start.sh` が端末内に残す zsh（コマンドラインに `emacs -nw` を含む）には当たらない。GUI 版の判定は `pgrep -x emacs`。
+
+```bash
+/usr/local/bin/switch-emacs.sh → bin/switch-emacs.sh
+```
+
+`emacs-nw-start.sh` は emacs-nw リポジトリの `bin/` にあり、名前だけで呼ぶ。emacs-nw の `make setup` で `/usr/local/bin` にリンクが張られていることが前提。
 
 ### dropbox-restart.sh
 ログイン時に Dropbox のトレイアイコンが出ない問題への対策。`.autostart.sh` から呼ばれる。
@@ -193,6 +213,7 @@ X11 環境が前提。commit のあと端末ウィンドウを前面に戻す処
 |---|---|
 | emacs-toggle | `make emacs-toggle` |
 | emacs-start.sh | `make emacs-start` |
+| switch-emacs.sh | `make switch-emacs`（Alt+E の登録も行う） |
 | neomutt.sh | `make neomutt` |
 | keepassxc.sh | `make keepassxc` |
 | power-menu.sh | `make power-menu` |
