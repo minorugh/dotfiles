@@ -1,6 +1,6 @@
 #!/bin/sh
 #
-# tig-git.sh - tig の status・stage 画面から commit と push を行う
+# tig-git.sh - tig の status・stage 画面などから commit・push・reword などを行う
 #
 # config の c・a・P・U・R・h・E から > で呼ばれる。
 #   tig-git.sh commit FILE   カーソル位置のファイルだけ commit（c）

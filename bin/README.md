@@ -11,7 +11,7 @@ Emacs やデスクトップメニューから呼び出されます。
 ### changelog-rotate.sh
 
 トップ `README.md` の更新履歴の行のうち、`CHANGELOG.md`（全履歴）に未登録のものを先頭に追記し、README は直近10件に切り詰める。
-`git/Makefile` の `prep`（P1 の commit 前処理）から呼ばれる。Emacs の「すべて commit」（tig の `A`）と `git-auto` が `prep` を実行する。書式が想定外のときは何もせず警告のみ。
+`git/Makefile` の `prep`（P1 の commit 前処理）から呼ばれる。Emacs の「すべて commit」（tig の `a`）と `git-auto` が `prep` を実行する。書式が想定外のときは何もせず警告のみ。
 
 ### emacs-toggle
 F12キーでEmacsの最小化・復元をトグルするスクリプト。
@@ -40,31 +40,11 @@ Emacs を最大化状態で起動するラッパー。起動方法を1か所に�
 | `.autostart.sh` | ログイン時に Emacs を起動する（直後に xdotool で最小化） |
 | `.local/share/applications/emacsclient.desktop` | ファイルマネージャなどから開くときの代替エディタ |
 | `bin/emacs-toggle` | Emacs のウィンドウがなければ起動する |
-| `bin/switch-emacs.sh` | TTY 版が動いているとき、または Emacs がないときに GUI 版を起動する |
 | `.emacs.d/inits/80-hydra-navication.el` の `my-restart-emacs` | 終了後に起動し直す |
 | `bin/power-menu.sh` | 実行中の Emacs プロセスの検出条件に使う |
 | Makefile の `autostart` | `make emacs-start` で `/usr/local/bin` へのリンクを張る |
 
 `emacsclient.desktop` は、`emacs-common` が配る標準版の `--alternate-editor=` を `emacs-start.sh` に変えたコピーで、`make emacs-start` でリンクする。
-
-### switch-emacs.sh
-GUI 版と TTY 版の Emacs を切り替えるスクリプト。Xfce4 のキーボードショートカット（Alt+E）に登録して使う。
-
-動いている側と反対側の起動スクリプトを呼ぶ。止める処理は持たない。`emacs-start.sh` と `emacs-nw-start.sh` が、どちらも先頭で `pkill -x emacs` して終了を待ってから自分の側を起動する。
-
-| 状態 | 動作 |
-|---|---|
-| TTY 版が動いている | `emacs-start.sh`（GUI 版へ） |
-| GUI 版が動いている | `emacs-nw-start.sh`（TTY 版へ） |
-| どちらも動いていない | `emacs-start.sh` |
-
-TTY 版の判定は `ps -C emacs -o args=` の出力に `-nw` があるかで行う。プロセス名が emacs のものだけを見るので、`emacs-nw-start.sh` が端末内に残す zsh（コマンドラインに `emacs -nw` を含む）には当たらない。GUI 版の判定は `pgrep -x emacs`。
-
-```bash
-/usr/local/bin/switch-emacs.sh → bin/switch-emacs.sh
-```
-
-`emacs-nw-start.sh` は emacs-nw リポジトリの `bin/` にあり、名前だけで呼ぶ。emacs-nw の `make setup` で `/usr/local/bin` にリンクが張られていることが前提。
 
 ### dropbox-restart.sh
 ログイン時に Dropbox のトレイアイコンが出ない問題への対策。`.autostart.sh` から呼ばれる。
@@ -182,16 +162,17 @@ Simplenote のウィンドウがないときにこのスクリプトで起動す
 ```
 
 ### tig-git.sh
-tig の status・stage 画面から commit と push などを行うランチャー。`.config/tig/config` の C・A・P（status と stage）と U・R・h（どの画面でも）から `>` で呼ばれる。
+tig の status・stage 画面から commit と push などを行うランチャー。`.config/tig/config` の c・a・P（status と stage）と E・U・R・h（どの画面でも）から `>` で呼ばれる。`/usr/local/bin` にリンクしてあるので、config にはパスなしの `tig-git.sh` で書く。
 
 | 引数 | キー | 動作 |
 |---|---|---|
-| `commit FILE` | C | カーソル位置のファイルだけを Emacs の `*commit-msg*` で commit |
-| `all` | A | 全変更を `*commit-msg*` で commit（dotfiles では先に `make prep`） |
+| `commit FILE` | c | カーソル位置のファイルだけを Emacs の `*commit-msg*` で commit |
+| `all` | a | 全変更を `*commit-msg*` で commit（dotfiles では先に `make prep`） |
 | `push` | P | 未コミットがなければ `make git` で push |
 | `unpushed` | U | 未 push のコミット一覧を tig で開く（0件なら「未 push のコミットはありません」を表示） |
 | `reword` | R | 直前のコミットのメッセージを `*commit-msg*` で書き換える（push 済みなら「直前のコミットは push 済みです」を表示） |
 | `help` | h | キー一覧を tig で表示 |
+| `peek HASH` | E | 選択コミットを git-peek で開く（`my-open-tig` で開いた tig のみ。それ以外は警告を出すだけ） |
 
 commit と all は、`emacsclient` で `02-git.el` の `my-commit-file-from-tig` / `my-commit-all-from-tig` を呼び、`*commit-msg*` が閉じるまで待つ。確定（`C-c C-c`）でもキャンセル（`C-c C-k`）でも、閉じたら開始時の端末ウィンドウを `xdotool` で前面に戻す。`>` により tig が再オープンされ、status が最新になる。
 
@@ -200,6 +181,7 @@ push は、未コミットの変更があれば「未コミットの変更があ
 tig は外部コマンドをリポジトリのルートで実行するので、スクリプトは `$PWD` がルートであることを前提にしている。
 
 ```bash
+/usr/local/bin/tig-git.sh → bin/tig-git.sh
 依存: emacsclient（Emacs サーバー） xdotool make
 ```
 
@@ -213,7 +195,6 @@ X11 環境が前提。commit のあと端末ウィンドウを前面に戻す処
 |---|---|
 | emacs-toggle | `make emacs-toggle` |
 | emacs-start.sh | `make emacs-start` |
-| switch-emacs.sh | `make switch-emacs`（Alt+E の登録も行う） |
 | neomutt.sh | `make neomutt` |
 | keepassxc.sh | `make keepassxc` |
 | power-menu.sh | `make power-menu` |
@@ -221,4 +202,4 @@ X11 環境が前提。commit のあと端末ウィンドウを前面に戻す処
 | make-run.sh | `make make-run` |
 | dropbox-restart.sh | `make dropbox-restart` |
 | simplenote.sh | `make simplenote` |
-| tig-git.sh | リンクなし（`config` から `dotfiles/bin/` の絶対パスで呼ぶ） |
+| tig-git.sh | `make tig-git`（`make tig` からも呼ばれる） |

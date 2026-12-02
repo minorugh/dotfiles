@@ -91,7 +91,7 @@ endif
 ########################################################
 ## システム設定（キーマップ・起動・cron）
 ########################################################
-tig: ## tig の設定展開
+tig: tig-git ## tig の設定展開
 	$(APT) $@
 	mkdir -p ${HOME}/.config/tig
 	ln -vsf ${PWD}/.config/tig/config ${HOME}/.config/tig/config
@@ -155,6 +155,9 @@ make-run: ## make-run.sh のリンク作成（Emacs経由のmake実行を安全�
 
 simplenote: ## simplenote.sh のリンク作成（hydra-dired の n から呼ばれる、Simplenote を app モードで起動）
 	$(call BIN_LINK,simplenote.sh,simplenote.sh)
+
+tig-git: ## tig-git.sh のリンク作成（tig の status・stage から commit・push などを行う）
+	$(call BIN_LINK,tig-git.sh,tig-git.sh)
 
 .PHONY: cron automerge autobackup
 

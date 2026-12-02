@@ -35,7 +35,7 @@
 ;;                        他の画面の tig では TIG_PEEK_FILE が空なので、
 ;;                        E は警告を出すだけで何もしない（tig-git.sh peek）。
 ;;                        ~/.config/tig/config:
-;;                          bind generic E >…/tig-git.sh peek "%(commit)"
+;;                          bind generic E >tig-git.sh peek "%(commit)"
 ;;
 ;;; Code:
 

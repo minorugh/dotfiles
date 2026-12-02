@@ -326,7 +326,7 @@ buffer when the message area is empty."
 
 ;; ============================================================
 ;;  3. commit の入口（tig から呼ぶ）
-;;     tig-git.sh が emacsclient で呼ぶ。C・A・R に対応
+;;     tig-git.sh が emacsclient で呼ぶ。c・a・R に対応
 ;; ============================================================
 (defun my-commit-file-from-tig (file)
   "Open the commit message buffer for FILE.  Called from tig via emacsclient."
