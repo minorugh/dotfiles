@@ -16,7 +16,7 @@
 
 (with-eval-after-load 'evil
   (evil-define-key '(normal insert visual emacs) 'global
-    (kbd "C-^")      #'my-hydra-dired
+    (kbd "M-^")      #'my-hydra-dired
     (kbd "<henkan>") #'my-hydra-dired))
 
 (leaf *hydra-dired
@@ -70,7 +70,7 @@
    ("t" my-open-tig)
    ("_" my-hydra-work)
    ("q" top-level)
-   ("C-^" my-hydra-work)
+   ("M-^" my-hydra-work)
    ("<henkan>"  my-hydra-work)
    ("C-]" nil)
    ("<muhenkan>" nil))
