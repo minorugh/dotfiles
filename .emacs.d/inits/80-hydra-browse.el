@@ -70,6 +70,7 @@
    ("4" (browse-url "https://github.com/seagle0128/.emacs.d"))
    ("5" (browse-url "https://tarao.hatenablog.com/entry/20130304/evil_config"))
    ("6" (browse-url "https://mugijiru.github.io/.emacs.d/ui/"))
+   ("C-]" nil)
    ("<muhenkan>" nil)
    ("." nil))
 

@@ -16,6 +16,7 @@
          (:company-active-map
           ("<tab>"      . company-complete-common-or-cycle)
           ("<backtab>"  . company-select-previous)
+          ("C-]"        . company-abort)
           ("<muhenkan>" . company-abort)))
   :config
   (setq company-transformers          '(company-sort-by-backend-importance))
