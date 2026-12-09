@@ -43,7 +43,7 @@
     (evil-normal-state))
 
   (defun my-darkroom-toggle ()
-    "Toggle distraction-free mode. Bound to F8 in 07-functions.el."
+    "Toggle distraction-free mode. Bound to F8 in 08-functions.el."
     (interactive)
     (if (bound-and-true-p darkroom-mode)
         (my-darkroom-out)

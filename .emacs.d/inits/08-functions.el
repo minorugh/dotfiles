@@ -4,6 +4,8 @@
 ;; Interactive commands for launching external tools and managing SSH connections.
 ;; Covers: gnome-terminal, Thunar, and xserver SSH access.
 ;; F1-F12 bindings are centrally managed here.
+;; F11 は XFCE ウインドウマネージャーの「ウインドウ最大化」に割り当て
+;; （実際は最大化／解除のトグル動作）。Emacs 側では割り当てない。
 ;;
 ;;; Code:
 ;; (setq debug-on-error t)
