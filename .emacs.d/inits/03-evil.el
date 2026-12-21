@@ -271,7 +271,8 @@
     (interactive)
     (save-excursion
       (beginning-of-line)
-      (insert "◎"))))
+      (insert "◎")
+      (my-emacs-state-mozc))))
 
 
 ;; Local Variables:
