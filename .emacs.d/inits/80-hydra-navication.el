@@ -200,8 +200,8 @@ create a howm memo, paste the clipboard, then close the Simplenote window."
    (:hint nil :exit t :body-pre (require 'post-template))
    "
  Work.menu
-  _d_:日記  _m_:毎日  _w_:若鮎  _t_:定例  _M_:月例^^  _p_rint.buf  yas._n_._v_._i_  _c_aption.._u_p.d_o_wn  _b_log2jpg
-  _a_:合評  _f_:週秀  _s_:吟行  _k_:近詠  _Y_:年度^^  _g_ist._l_ept  _e_asy-hugo^^  _j_unk._h_owm._+_scale  webp_2_jpg
+  _d_:日記  _m_:毎日  _w_:若鮎  _t_:定例  _M_:月例^^^^  _p_rint.buf  yas._n_._v_._i_  _c_aption.._u_p.d_o_wn  _b_log2jpg
+  _a_:合評  _f_:週秀  _s_:吟行  _k_:近詠  _Y__:_年度^^  _g_ist._l_ept  _e_asy-hugo^^  _j_unk._h_owm._+_scale  webp_2_jpg
 "
    ("+" text-scale-adjust)
    ("c" my-capitalize-word)
@@ -213,7 +213,7 @@ create a howm memo, paste the clipboard, then close the Simplenote window."
    ("p" ps-print-buffer)
    ("P" ps-print-region)
    ("y" (my-open "~/Dropbox/GH/year/%Y.txt" :pos -10))
-   (":" (my-open "~/Dropbox/GH/year/draft.dat" :pos 1))
+   (":" (my-open "~/Dropbox/GH/year/draft.txt" :pos 1))
    ("Y" my-year-new-post)
    ("M" (my-open "~/Dropbox/GH/m_select/tex/mkukai.txt" :pos 'top))
    ("a" (my-open "~/Dropbox/GH/apvoice/apvoice.txt" :pos 'top :emacs))
