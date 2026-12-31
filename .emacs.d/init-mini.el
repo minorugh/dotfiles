@@ -48,8 +48,6 @@
 (show-paren-mode 1)
 (delete-selection-mode 1)
 (global-auto-revert-mode 1)
-(savehist-mode 1)
-(setq savehist-file "~/.emacs.d/tmp/history-mini")
 
 (setq-default show-trailing-whitespace t)
 (setq scroll-preserve-screen-position t)
