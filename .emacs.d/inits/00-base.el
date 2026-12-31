@@ -80,23 +80,6 @@
 
 
 ;; ============================================================
-;; Save History
-;; ============================================================
-
-(setq savehist-file (locate-user-emacs-file "tmp/savehist"))
-(setq history-length 200)
-(setq history-delete-duplicates t)
-(setq savehist-additional-variables
-      '(extended-command-history my-describe-history))
-(setq savehist-ignored-variables '(evil-jumps-history))
-(add-hook 'savehist-save-hook ; evil が追加する分は ignored が効かないので保存直前に外す
-          (lambda ()
-            (setq savehist-additional-variables
-                  (delq 'evil-jumps-history savehist-additional-variables))))
-(add-hook 'after-init-hook #'savehist-mode) ; 初期化後に有効化
-
-
-;; ============================================================
 ;; Recent Files
 ;; ============================================================
 
