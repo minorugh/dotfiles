@@ -419,7 +419,9 @@ key-chord の内部表現に依存せず、自前で登録済みかどうかを�
   (add-hook 'find-file-hook          #'my-xsrv-find-file-hook)
   (add-hook 'read-only-mode-hook     #'my-xsrv-read-only-hook)
   (add-hook 'kill-buffer-hook        #'my-xsrv-kill-buffer-hook)
-  (add-hook 'buffer-list-update-hook #'my-xsrv-buffer-list-update-hook))  ; end when my-main-machine-p
+  (add-hook 'buffer-list-update-hook #'my-xsrv-buffer-list-update-hook)
+  ;; 終了時は kill-buffer-hook が走らないので、ここで lock を解除する
+  (add-hook 'kill-emacs-hook (lambda () (delete-file my-xsrv-lockfile))))  ; end when my-main-machine-p
 
 
 ;; Local Variables:
