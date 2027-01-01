@@ -80,25 +80,6 @@
 
 
 ;; ============================================================
-;; Recent Files
-;; ============================================================
-
-(setq recentf-max-saved-items 100)
-(setq recentf-auto-cleanup 'never)
-(setq recentf-save-file (locate-user-emacs-file "tmp/recentf"))
-(setq recentf-exclude
-      (list (expand-file-name "elpa/" user-emacs-directory)
-            (expand-file-name "tmp/" user-emacs-directory)
-            (regexp-quote temporary-file-directory)
-            "\\.howm-keys"
-            "/session\\."
-            "/Dropbox/backup/"
-            "/scp:"
-            "neomutt-"))
-(add-hook 'after-init-hook #'recentf-mode); 初期化後に有効化
-
-
-;; ============================================================
 ;; Global Minor Modes
 ;; ============================================================
 

@@ -195,7 +195,7 @@
        ((assq key my-howm-categories)
         (my-howm--insert-category (nth 2 (assq key my-howm-categories))))
        ((assq key my-howm-special-entries)
-        (require 'insert-template)
+        (require 'post-template)
         (funcall (nth 3 (assq key my-howm-special-entries)))
         (delete-other-windows)
         (message "")))))
